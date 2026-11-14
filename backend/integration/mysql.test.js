@@ -270,4 +270,9 @@ test('MySQL: duas lojas, catálogo, isolamento e checkout concorrente', { timeou
   assert.equal(Number(rows[0].issues), 0, rows[0].check_name);
  }
  t.diagnostic('Inventário de metadados e consultas de auditoria validados no esquema e nos pedidos de teste.');
+ const { verifyWhatsAppPilot } = require('./whatsapp-pilot');
+ await request('/api/admin/operations', json('PUT', operations, a.cookie));
+ await verifyWhatsAppPilot(db, { company: a, other: b, product, neighborhood: operations.zones[0].name });
+ t.diagnostic('WhatsApp: webhook assinado, carrinho, troco, confirmação única e pausa validados no MySQL com transporte simulado.');
+
 });
